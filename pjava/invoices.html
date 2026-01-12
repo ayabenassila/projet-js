@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyManager - Factures</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>MyManager</h2>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="icon">📊</span>
+                    <span data-i18n="nav.dashboard">Tableau de bord</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="icon">📦</span>
+                    <span data-i18n="nav.products">Produits</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="icon">🛒</span>
+                    <span data-i18n="nav.orders">Commandes</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <span class="icon">👥</span>
+                    <span data-i18n="nav.users">Utilisateurs</span>
+                </a>
+                <a href="clients.html" class="nav-item">
+                    <span class="icon">👤</span>
+                    <span data-i18n="nav.clients">Clients</span>
+                </a>
+                <a href="invoices.html" class="nav-item active">
+                    <span class="icon">🧾</span>
+                    <span data-i18n="nav.invoices">Factures</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary" id="logoutBtn" data-i18n="nav.logout">Déconnexion</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 data-i18n="invoices.title">Factures</h1>
+                <div class="top-bar-actions">
+                    <div class="language-selector">
+                        <button class="lang-btn" data-lang="fr">FR</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                    <span class="user-info">Admin</span>
+                </div>
+            </header>
+            
+            <div class="content-wrapper">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2 data-i18n="invoices.list">Liste des factures</h2>
+                        <div class="table-actions">
+                            <input type="text" class="search-box" id="searchBox" placeholder="Rechercher...">
+                            <button class="btn btn-primary" id="addInvoiceBtn" data-i18n="invoices.add">Créer une facture</button>
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th data-i18n="invoices.client">Client</th>
+                                <th data-i18n="invoices.date">Date</th>
+                                <th data-i18n="invoices.total">Total</th>
+                                <th data-i18n="invoices.status">Statut</th>
+                                <th data-i18n="invoices.actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoicesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal pour ajouter/modifier une facture -->
+    <div class="modal" id="invoiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" data-i18n="invoices.add">Créer une facture</h2>
+                <button class="close-modal" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="invoiceForm">
+                    <div class="form-group">
+                        <label for="invoiceClient" data-i18n="invoices.client">Client</label>
+                        <input type="text" id="invoiceClient" name="client" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceDate" data-i18n="invoices.date">Date</label>
+                        <input type="date" id="invoiceDate" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceStatus" data-i18n="invoices.status">Statut</label>
+                        <select id="invoiceStatus" name="status" required>
+                            <option value="pending">En attente</option>
+                            <option value="paid">Payée</option>
+                            <option value="overdue">En retard</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-i18n="invoices.items">Articles</label>
+                        <div id="itemsList"></div>
+                        <button type="button" class="btn btn-secondary btn-sm" id="addItemBtn" data-i18n="invoices.addItem">Ajouter un article</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-i18n="invoices.total">Total</label>
+                        <input type="text" id="invoiceTotal" readonly>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn" data-i18n="invoices.cancel">Annuler</button>
+                <button class="btn btn-primary" id="saveBtn" data-i18n="invoices.save">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/i18n.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/invoices.js"></script>
+</body>
+</html>

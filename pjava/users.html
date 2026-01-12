@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyManager - Utilisateurs</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>MyManager</h2>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="icon">📊</span>
+                    <span data-i18n="nav.dashboard">Tableau de bord</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="icon">📦</span>
+                    <span data-i18n="nav.products">Produits</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="icon">🛒</span>
+                    <span data-i18n="nav.orders">Commandes</span>
+                </a>
+                <a href="users.html" class="nav-item active">
+                    <span class="icon">👥</span>
+                    <span data-i18n="nav.users">Utilisateurs</span>
+                </a>
+                <a href="clients.html" class="nav-item">
+                    <span class="icon">👤</span>
+                    <span data-i18n="nav.clients">Clients</span>
+                </a>
+                <a href="invoices.html" class="nav-item">
+                    <span class="icon">🧾</span>
+                    <span data-i18n="nav.invoices">Factures</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary" id="logoutBtn" data-i18n="nav.logout">Déconnexion</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 data-i18n="users.title">Utilisateurs</h1>
+                <div class="top-bar-actions">
+                    <div class="language-selector">
+                        <button class="lang-btn" data-lang="fr">FR</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                    <span class="user-info">Admin</span>
+                </div>
+            </header>
+            
+            <div class="content-wrapper">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2 data-i18n="users.list">Liste des utilisateurs</h2>
+                        <div class="table-actions">
+                            <input type="text" class="search-box" id="searchBox" placeholder="Rechercher...">
+                            <button class="btn btn-primary" id="addUserBtn" data-i18n="users.add">Ajouter un utilisateur</button>
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th data-i18n="users.name">Nom</th>
+                                <th data-i18n="users.email">Email</th>
+                                <th data-i18n="users.role">Rôle</th>
+                                <th data-i18n="users.status">Statut</th>
+                                <th data-i18n="users.actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal pour ajouter/modifier un utilisateur -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle" data-i18n="users.add">Ajouter un utilisateur</h2>
+                <button class="close-modal" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <div class="form-group">
+                        <label for="userName" data-i18n="users.name">Nom</label>
+                        <input type="text" id="userName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail" data-i18n="users.email">Email</label>
+                        <input type="email" id="userEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userRole" data-i18n="users.role">Rôle</label>
+                        <select id="userRole" name="role" required>
+                            <option value="user">Utilisateur</option>
+                            <option value="manager">Manager</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="userStatus" data-i18n="users.status">Statut</label>
+                        <select id="userStatus" name="status" required>
+                            <option value="active">Actif</option>
+                            <option value="inactive">Inactif</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn" data-i18n="users.cancel">Annuler</button>
+                <button class="btn btn-primary" id="saveBtn" data-i18n="users.save">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/i18n.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/users.js"></script>
+</body>
+</html>

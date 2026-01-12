@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyManager - Tableau de bord</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>MyManager</h2>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="icon">📊</span>
+                    <span data-i18n="nav.dashboard">Tableau de bord</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="icon">📦</span>
+                    <span data-i18n="nav.products">Produits</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="icon">🛒</span>
+                    <span data-i18n="nav.orders">Commandes</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <span class="icon">👥</span>
+                    <span data-i18n="nav.users">Utilisateurs</span>
+                </a>
+                <a href="clients.html" class="nav-item">
+                    <span class="icon">👤</span>
+                    <span data-i18n="nav.clients">Clients</span>
+                </a>
+                <a href="invoices.html" class="nav-item">
+                    <span class="icon">🧾</span>
+                    <span data-i18n="nav.invoices">Factures</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary" id="logoutBtn" data-i18n="nav.logout">Déconnexion</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 data-i18n="dashboard.title">Tableau de bord</h1>
+                <div class="top-bar-actions">
+                    <div class="language-selector">
+                        <button class="lang-btn" data-lang="fr">FR</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                        <button class="lang-btn" data-lang="ar">AR</button>
+                    </div>
+                    <span class="user-info">Admin</span>
+                </div>
+            </header>
+            
+            <div class="content-wrapper">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <p class="stat-label" data-i18n="dashboard.totalProducts">Produits</p>
+                            <p class="stat-value" id="totalProducts">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🛒</div>
+                        <div class="stat-info">
+                            <p class="stat-label" data-i18n="dashboard.totalOrders">Commandes</p>
+                            <p class="stat-value" id="totalOrders">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <p class="stat-label" data-i18n="dashboard.totalClients">Clients</p>
+                            <p class="stat-value" id="totalClients">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <p class="stat-label" data-i18n="dashboard.revenue">Revenus</p>
+                            <p class="stat-value" id="totalRevenue">0€</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-section">
+                    <h2 data-i18n="dashboard.analytics">Analyses</h2>
+                    
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3 data-i18n="dashboard.salesTrend">Tendance des ventes</h3>
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3 data-i18n="dashboard.productCategories">Catégories de produits</h3>
+                            <canvas id="categoriesChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3 data-i18n="dashboard.orderStatus">Statut des commandes</h3>
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3 data-i18n="dashboard.revenueSource">Sources de revenus</h3>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3 data-i18n="dashboard.performance">Performance</h3>
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3 data-i18n="dashboard.regions">Ventes régionales</h3>
+                            <canvas id="regionsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="api-widgets">
+                    <h2 data-i18n="dashboard.widgets">Widgets API</h2>
+                    
+                    <div class="widgets-grid">
+                        <div class="widget-card">
+                            <h3 data-i18n="dashboard.currencyConverter">Convertisseur de devises</h3>
+                            <div class="currency-converter">
+                                <input type="number" id="amount" placeholder="100" value="100">
+                                <select id="fromCurrency">
+                                    <option value="EUR">EUR</option>
+                                    <option value="USD">USD</option>
+                                    <option value="GBP">GBP</option>
+                                </select>
+                                <span>→</span>
+                                <select id="toCurrency">
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                </select>
+                                <button class="btn btn-primary" id="convertBtn">Convertir</button>
+                            </div>
+                            <div id="conversionResult" class="conversion-result"></div>
+                        </div>
+                        
+                        <div class="widget-card">
+                            <h3 data-i18n="dashboard.dailyQuote">Citation du jour</h3>
+                            <div id="quoteContainer">
+                                <p class="quote-text" id="quoteText">Chargement...</p>
+                                <p class="quote-author" id="quoteAuthor"></p>
+                            </div>
+                            <button class="btn btn-secondary" id="newQuoteBtn" data-i18n="dashboard.newQuote">Nouvelle citation</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/i18n.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
